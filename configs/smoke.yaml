@@ -1,0 +1,19 @@
+# Offline smoke test with fake models (used by the tests and CI). No GPU or internet needed.
+seed: 0
+paths: {root: ., data: tests/_tmp/data, results: tests/_tmp/results}
+readme: tests/_tmp/README.md
+corpus: {source: local, path: tests/fixtures/articles.jsonl, chunk_words: 60, overlap_words: 10}
+qa: {generator: "dummy:llm", n_candidates: 20}
+retrieval:
+  k: [1, 5, 10]
+  retrievers:
+    - {name: bm25, type: bm25}
+    - {name: bm25-stem, type: bm25, stem_prefix: 5}
+    - {name: dense, model: "dummy:emb"}
+    - {name: hybrid, type: hybrid, combine: [bm25-stem, dense]}
+generation:
+  retriever: hybrid
+  top_k: 3
+  conditions: [closed_book, rag, oracle]
+  models: ["dummy:small", "dummy:other"]
+  judge: {enabled: true, model: "dummy:judge"}

@@ -1,0 +1,14 @@
+# Google Colab already has torch, transformers and pandas; this list is for local installs.
+torch>=2.2
+transformers>=4.56
+accelerate>=0.34
+bitsandbytes>=0.43
+sentence-transformers>=3.0
+datasets>=2.20
+rank-bm25>=0.2.2
+numpy>=1.26
+pandas>=2.2
+pyyaml>=6.0
+matplotlib>=3.8
+huggingface_hub>=0.24
+pytest>=8.0
